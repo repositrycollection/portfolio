@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ==================== Meta & Head ==================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio website of ALIK SHARMA, showcasing projects, skills, and contact information." />
+  <meta name="keywords" content="portfolio, web developer, designer, projects, contact" />
+  <meta name="author" content="ALIK SHARMA" />
+  <title>My Portfolio | ALIK SHARMA</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- External CSS & JS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* Inline styles for layout fixes */
+
+    /* Make navbar horizontal */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: var(--color-light, #fff);
+      position: sticky;
+      top: 0;
+      z-index: 10000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      font-family: 'Poppins', sans-serif;
+      color: var(--color-accent, #0077ff);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: var(--color-text, #1a1a1a);
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a:focus {
+      color: var(--color-accent, #0077ff);
+      outline: none;
+    }
+
+    /* Hide hamburger menu for desktop */
+    .hamburger {
+      display: none;
+    }
+
+    /* Hero section flex with centered image */
+    .hero-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 2rem;
+      position: relative;
+      overflow: hidden;
+      z-index: 10; /* Ensure hero is above Vanta backgrounds */
+    }
+
+    /* Hero content and image stacked vertically, image centered below text */
+    .hero-content {
+      max-width: 700px;
+      margin-bottom: 3rem;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .highlight {
+      color: var(--color-accent, #0077ff);
+    }
+
+    .hero-subtitle {
+      font-size: 1.5rem;
+      color: var(--color-muted, #666);
+      margin-bottom: 2rem;
+    }
+
+    .btn-primary {
+      background-color: var(--color-accent, #0077ff);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      margin-right: 1rem;
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background-color: #005fcc;
+      outline: none;
+    }
+
+    /* Download CV button style */
+    .btn-download {
+      background-color: #2563eb;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn-download:hover,
+    .btn-download:focus {
+      background-color: #1e40af;
+      outline: none;
+    }
+
+    /* Hero image centered */
+    .hero-image img {
+      width: 220px;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+      transform: scale(1) rotate(0deg);
+      transition: transform 0.4s ease;
+    }
+
+    .hero-image img:hover {
+      transform: scale(1.05) rotate(1deg);
+    }
+
+    /* Responsive adjustments */
+    @media (min-width: 768px) {
+      .hero-section {
+        padding: 8rem 2rem;
+      }
+
+      .hero-title {
+        font-size: 4.5rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.75rem;
+      }
+    }
+
+    /* Vanta background containers */
+    #vanta-net, #vanta-globe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+      background-color: transparent !important;
+    }
+
+    #vanta-net.hidden, #vanta-globe.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Make sure main content sections are above the Vanta background */
+    header, section, footer {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Dark mode styles */
+    body {
+      --color-light: #fff;
+      --color-text: #1a1a1a;
+      --color-accent: #0077ff;
+      --color-muted: #666;
+      background-color: var(--color-light);
+      color: var(--color-text);
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    body.dark-mode {
+      --color-light: #121212;
+      --color-text: #eee;
+      --color-accent: #ffa500;
+      --color-muted: #aaa;
+      background-color: #0a0a23;
+      color: #eee;
+    }
+
+    body.dark-mode .navbar {
+      background-color: var(--color-light);
+      box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+    }
+
+    body.dark-mode .nav-links li a {
+      color: var(--color-text);
+    }
+
+    /* Dark mode toggle button style */
+    .dark-mode-container button.dark-mode-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: var(--color-accent);
+      transition: color 0.3s ease;
+    }
+
+    .dark-mode-container button.dark-mode-toggle:hover,
+    .dark-mode-container button.dark-mode-toggle:focus {
+      color: var(--color-muted);
+      outline: none;
+    }
+
+    /* About section styles */
+    .about-section {
+      padding: 4rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      font-size: 1.2rem;
+      color: var(--color-muted);
+      margin-bottom: 2rem;
+    }
+
+    .about-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about-text {
+      flex: 1;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .about-image img {
+      width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Skills section styles */
+    .skills-section {
+      padding: 4rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .skills-grid {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .skill-card {
+      background: var(--color-light);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 2rem;
+      flex: 1 1 250px;
+      color: var(--color-text);
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    body.dark-mode .skill-card {
+      background: #1e1e1e;
+      color: var(--color-text);
+    }
+
+    .skill-card h3 {
+      margin-bottom: 1rem;
+    }
+
+    .skill-card ul {
+      list-style: disc inside;
+      padding-left: 0;
+    }
+
+    /* Projects section */
+    .projects-section {
+      padding: 4rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .projects-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .project-card {
+      background: var(--color-light);
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 320px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    body.dark-mode .project-card {
+      background: #1e1e1e;
+      color: var(--color-text);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .project-info {
+      padding: 1rem 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-info h3 {
+      margin-bottom: 0.75rem;
+    }
+
+    .btn-secondary {
+      align-self: flex-start;
+      background-color: var(--color-accent);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+      margin-top: 1rem;
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus {
+      background-color: #005fcc;
+      outline: none;
+    }
+
+    /* Education section */
+    .education-section {
+      padding: 4rem 2rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .education-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .education-item {
+      border-left: 3px solid var(--color-accent);
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .education-date {
+      font-weight: 600;
+      color: var(--color-muted);
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    /* Contact section */
+    .contact-section {
+      padding: 4rem 2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      resize: vertical;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--color-accent);
+      outline: none;
+    }
+
+    /* Social links */
+    .social-links {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    .social-links a {
+      color: var(--color-accent);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .social-links a:hover,
+    .social-links a:focus {
+      color: #005fcc;
+      outline: none;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background-color: var(--color-light);
+      color: var(--color-muted);
+      font-size: 0.9rem;
+      margin-top: 4rem;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    body.dark-mode .footer {
+      background-color: #121212;
+      color: var(--color-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Vanta.js Background Containers -->
+  <div id="vanta-net" class="hidden"></div>
+  <div id="vanta-globe"></div>
+
+  <!-- ==================== Header & Navigation ==================== -->
+  <header id="header">
+    <nav class="navbar sticky">
+      <div class="nav-logo">ALIK SHARMA</div>
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="dark-mode-container">
+        <button class="dark-mode-toggle" aria-label="Toggle Dark Mode">🌙</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== Hero Section ==================== -->
+  <section id="hero" class="hero-section">
+  <div class="hero-container">
+    <div class="hero-image">
+      <img src="assets/profile.png" alt="Alik Sharma Portrait" />
+    </div>
+    <div class="hero-content">
+      <h1 class="hero-title animate-fade-in" style="white-space: nowrap;">
+        Hi, I'm <span class="highlight">ALIK SHARMA</span>
+      </h1>
+      <p class="hero-subtitle typed-text">Web Developer • Designer • Problem Solver</p>
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="assets/ALIK_SHARMA_CV.pdf" download class="btn-download">
+        Download CV
+      </a>
+    </div>
+  </div>
+</section>
+
+  <!-- ==================== About Section ==================== -->
+  <section id="about" class="about-section">
+    <div class="section-header">
+      <h2>About Me</h2>
+      <p>Who I am and what I do</p>
+    </div>
+    <div class="about-content">
+      <div class="about-text">
+        <p>
+          I'm a passionate web developer with a love for clean code and bold design. I specialize in building fast, accessible, and visually striking websites using modern technologies like <strong>HTML, CSS, JavaScript, Tailwind, and FastAPI</strong>.
+        </p>
+        <p>
+          Whether it's backend architecture or frontend animation, I thrive on solving problems and creating experiences that stand out.
+        </p>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- ==================== Skills Section ==================== -->
+  <section id="skills" class="skills-section">
+    <div class="section-header">
+      <h2>Skills</h2>
+      <p>What I bring to the table</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Frontend</h3>
+        <ul>
+          <li>HTML5, CSS3, JavaScript</li>
+          <li>Tailwind, Animate.css, Typed.js</li>
+          <li>Responsive Design & Accessibility</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Backend</h3>
+        <ul>
+          <li>Python, FastAPI, SQLAlchemy</li>
+          <li>RESTful APIs & Modular Architecture</li>
+          <li>Docker, PostgreSQL</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Tools</h3>
+        <ul>
+          <li>Git & GitHub</li>
+          <li>VS Code, Figma</li>
+          <li>CI/CD & Deployment</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Projects Section ==================== -->
+  <section id="projects" class="projects-section">
+    <div class="section-header">
+      <h2>Projects</h2>
+      <p>Some things I've built</p>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <img src="assets/project1.png" alt="IT Asset Management System" />
+        <div class="project-info">
+          <h3>IT Asset & Access Management</h3>
+          <p>Modular FastAPI backend with SQLAlchemy, Docker, and JWT-based access control. Built for scalability and recruiter-readiness.</p>
+          <a href="https://github.com/johndoe/asset-manager" target="_blank" rel="noopener" class="btn-secondary">View Code</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="assets/project2.png" alt="Feedback Review Analyzer" />
+        <div class="project-info">
+          <h3>Feedback Review Analyzer</h3>
+          <p>Python-powered sentiment analysis tool for customer feedback with intuitive web interface.</p>
+          <a href="https://github.com/johndoe/feedback-analyzer" target="_blank" rel="noopener" class="btn-secondary">View Code</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="assets/project3.png" alt="Personal Blog" />
+        <div class="project-info">
+          <h3>Technical Blog</h3>
+          <p>Clean and responsive blog built with Jekyll and GitHub Pages for sharing tech tutorials and tips.</p>
+          <a href="https://aliksharma.github.io" target="_blank" rel="noopener" class="btn-secondary">Visit Site</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Education Section ==================== -->
+  <section id="education" class="education-section">
+    <div class="section-header">
+      <h2>Education</h2>
+      <p>My academic background</p>
+    </div>
+    <div class="education-timeline">
+      <div class="education-item">
+        <span class="education-date">2022 - 2026</span>
+        <h3>Bachelor of Technology (B.Tech) in Computer Science And Technology</h3>
+        <p><strong>Narula Institute of Technology, Kolkata</strong></p>
+      </div>
+      <div class="education-item">
+        <span class="education-date">2020-2021</span>
+        <h3>Higher Secondary Certificate (HSC)</h3>
+        <p><strong>KENDRIYA VIDYALAYA NO.2 ISHAPORE</strong></p>
+      </div>
+      <div class="education-item">
+        <span class="education-date">2017-2018</span>
+        <h3>Secondary School Certificate (SSC)</h3>
+        <p><strong>KENDRIYA VIDYALAYA NO.2 ISHAPORE</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Contact Section ==================== -->
+  <section id="contact" class="contact-section">
+    <div class="section-header">
+      <h2>Contact Me</h2>
+      <p>Get in touch for projects or collaboration</p>
+    </div>
+    <form action="mailto:alik.sharma@example.com" method="POST" class="contact-form" enctype="text/plain" target="_blank">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required placeholder="Your full name" />
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required placeholder="your.email@example.com" />
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required placeholder="Write your message here..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary">Send Message</button>
+    </form>
+    <div class="social-links" aria-label="Social media links">
+      <a href="https://linkedin.com/in/aliksharma" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+      <a href="https://github.com/aliksharma" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+      <a href="mailto:alik.sharma@example.com" aria-label="Email">Email</a>
+    </div>
+  </section>
+
+  <!-- ==================== Footer ==================== -->
+  <footer class="footer">
+    <p>© 2025 ALIK SHARMA. All rights reserved.</p>
+  </footer>
+
+  <!-- ==================== Scripts ==================== -->
+
+  <!-- Three.js library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+
+  <!-- Vanta.js Effects -->
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.globe.min.js"></script>
+
+  <script>
+    let vantaNetEffect = null;
+    let vantaGlobeEffect = null;
+
+    function startVantaNet() {
+      if (!vantaNetEffect) {
+        vantaNetEffect = VANTA.NET({
+          el: "#vanta-net",
+          color: 0xffa500,
+          backgroundColor: 0x0a0a23,
+          points: 12,
+          maxDistance: 25,
+          spacing: 20,
+          showDots: true,
+          mouseControls: true,
+          touchControls: true,
+          gyroControls: false
+        });
+      }
+    }
+
+    function stopVantaNet() {
+      if (vantaNetEffect) {
+        vantaNetEffect.destroy();
+        vantaNetEffect = null;
+      }
+    }
+
+    function startVantaGlobe() {
+      if (!vantaGlobeEffect) {
+        vantaGlobeEffect = VANTA.GLOBE({
+          el: "#vanta-globe",
+          mouseControls: true,
+          touchControls: true,
+          gyroControls: false,
+          size: 1.0,
+          color: 0x0a0a23,
+          color2: 0xffffff,
+          backgroundColor: 0xf0f0f0
+        });
+      }
+    }
+
+    function stopVantaGlobe() {
+      if (vantaGlobeEffect) {
+        vantaGlobeEffect.destroy();
+        vantaGlobeEffect = null;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const toggleBtn = document.querySelector(".dark-mode-toggle");
+      const vantaNet = document.getElementById("vanta-net");
+      const vantaGlobe = document.getElementById("vanta-globe");
+
+      // Initially show Globe (light mode)
+      vantaGlobe.classList.remove("hidden");
+      startVantaGlobe();
+      vantaNet.classList.add("hidden");
+
+      toggleBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+
+        if (document.body.classList.contains("dark-mode")) {
+          toggleBtn.textContent = "☀️"; // Sun icon
+
+          // Show Net background
+          vantaNet.classList.remove("hidden");
+          startVantaNet();
+
+          // Hide Globe background
+          vantaGlobe.classList.add("hidden");
+          stopVantaGlobe();
+        } else {
+          toggleBtn.textContent = "🌙"; // Moon icon
+
+          // Show Globe background
+          vantaGlobe.classList.remove("hidden");
+          startVantaGlobe();
+
+          // Hide Net background
+          vantaNet.classList.add("hidden");
+          stopVantaNet();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

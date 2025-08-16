@@ -1,0 +1,1069 @@
+:root {
+  /* Color Palette */
+  --color-bg: #f9f9f9;
+  --color-text: #1a1a1a;
+  --color-accent: #0077ff;
+  --color-muted: #666;
+  --color-border: #e0e0e0;
+  --color-light: #ffffff;
+  --color-dark: #121212;
+
+  /* Typography */
+  --font-primary: 'Poppins', sans-serif;
+  --font-secondary: 'Inter', sans-serif;
+  --font-size-base: 16px;
+  --font-size-sm: 0.9rem;   /* Slightly increased */
+  --font-size-md: 1.125rem; /* 18px */
+  --font-size-lg: 1.75rem;  /* 28px */
+  --font-size-xl: 2.5rem;   /* 40px */
+  --font-size-xxl: 3.75rem; /* 60px */
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 6rem;
+
+  /* Radius & Shadows */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 8px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 16px rgba(0,0,0,0.15);
+
+  /* Transitions */
+  --transition-fast: 0.2s ease-in-out;
+  --transition-medium: 0.4s ease-in-out;
+  --transition-slow: 0.6s ease-in-out;
+}
+
+/* ---------- Dark Theme Overrides ---------- */
+.theme-dark {
+  --color-bg: #121212;
+  --color-text: #f0f0f0;
+  --color-accent: #00bfff;
+  --color-muted: #aaa;
+  --color-border: #333;
+  --color-light: #1e1e1e;
+}
+
+/* ---------- Smooth Theme Transition ---------- */
+body {
+  transition: background-color var(--transition-medium), color var(--transition-medium);
+}
+
+/* ---------- Reset Styles ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: var(--font-size-base);
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.65;  /* Increased for readability */
+  overflow-x: hidden;
+}
+
+/* ---------- Base Typography ---------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-secondary);
+  font-weight: 700; /* Stronger for better hierarchy */
+  line-height: 1.2;
+  margin-bottom: var(--space-sm);
+  color: var(--color-text);
+}
+
+h1 { font-size: 3.5rem; }   /* ~56px */
+h2 { font-size: 2.5rem; }   /* ~40px */
+h3 { font-size: 1.75rem; }  /* 28px */
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+
+p {
+  font-size: var(--font-size-md);
+  margin-bottom: var(--space-md);
+  color: var(--color-muted);
+  line-height: 1.75;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  font-weight: 600;
+}
+
+a:hover,
+a:focus {
+  color: #005fcc; /* Darker accent for hover */
+  text-decoration: underline;
+}
+
+/* ---------- Utility Text Classes ---------- */
+.text-sm { font-size: var(--font-size-sm); }
+.text-md { font-size: var(--font-size-md); }
+.text-lg { font-size: var(--font-size-lg); }
+.text-xl { font-size: var(--font-size-xl); }
+.text-xxl { font-size: var(--font-size-xxl); }
+.text-muted { color: var(--color-muted); }
+
+/* ---------- Accessibility ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+
+/* ---------- Container ---------- */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (min-width: 600px) {
+  html { font-size: 17px; }
+}
+
+@media (min-width: 900px) {
+  html { font-size: 18px; }
+}
+
+@media (min-width: 1200px) {
+  html { font-size: 19px; }
+}
+
+/* ============================================================
+   PART 2: LAYOUT UTILITIES, HEADER & NAVIGATION, HERO
+   ============================================================ */
+
+/* ---------- Flex & Grid Utilities ---------- */
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+@media (min-width: 600px) {
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- Spacing Utilities ---------- */
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.mb-sm { margin-bottom: var(--space-sm); }
+.mb-md { margin-bottom: var(--space-md); }
+.mb-lg { margin-bottom: var(--space-lg); }
+
+/* ---------- Header ---------- */
+header.header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background-color: var(--color-light);
+  box-shadow: var(--shadow-sm);
+  z-index: 1000;
+  transition: all var(--transition-medium);
+}
+
+.header--scrolled {
+  padding: var(--space-xs) var(--space-md);
+  background-color: var(--color-bg);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- Navigation ---------- */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) var(--space-md);
+}
+
+.nav__links {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.nav__toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  width: 30px;
+  height: 24px;
+}
+
+.nav__toggle span,
+.nav__toggle::before,
+.nav__toggle::after {
+  content: '';
+  position: absolute;
+  height: 3px;
+  width: 100%;
+  background-color: var(--color-text);
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.nav__toggle span {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.nav__toggle::before {
+  top: 0;
+}
+
+.nav__toggle::after {
+  bottom: 0;
+}
+
+/* ---------- Toggle Animation: Hamburger to X ---------- */
+.nav__toggle.open span {
+  opacity: 0;
+}
+
+.nav__toggle.open::before {
+  transform: rotate(45deg) translateY(10px);
+}
+
+.nav__toggle.open::after {
+  transform: rotate(-45deg) translateY(-10px);
+}
+
+/* ---------- Mobile Menu Slide-in ---------- */
+.nav__links.open {
+  display: flex;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: var(--color-light);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-md);
+  animation: slideIn var(--transition-medium) ease-in-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ---------- Desktop Nav ---------- */
+@media (min-width: 900px) {
+  .nav__links {
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-md);
+  }
+
+  .nav__toggle {
+    display: none;
+  }
+}
+
+/* ---------- Hero Section ---------- */
+/* Keep hero title in one line */
+.hero__title {
+  white-space: nowrap; /* Prevent line breaks */
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s ease-out forwards;
+  font-size: var(--font-size-xxl);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* Animate the highlighted name with a slight delay */
+.hero__title .highlight {
+  display: inline-block;
+  animation: fadeUp 1.2s ease-out forwards;
+  animation-delay: 0.5s;
+  font-weight: 900;
+  background: linear-gradient(
+    120deg,
+    #0077ff 25%,
+    #ffffff 50%,
+    #0077ff 75%
+  );
+  background-size: 200% 100%;
+  background-position: 200% center;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shineContinuous 3s linear infinite;
+  white-space: nowrap;
+}
+
+/* Animate subtitle fade in with delay */
+.hero__sub {
+  opacity: 0;
+  animation: fadeIn 1.2s ease-out forwards;
+  animation-delay: 0.5s;
+  font-size: var(--font-size-lg);
+  color: var(--color-muted);
+}
+
+/* Animate hero image entrance */
+.hero img {
+  width: 200px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  transform: scale(0.8) rotate(-5deg);
+  opacity: 0;
+  animation: heroImageIn 1.2s ease-out forwards;
+  animation-delay: 0.8s;
+}
+
+/* Animation keyframes */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroImageIn {
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes shineContinuous {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -50% center;
+  }
+}
+
+/* ============================================================
+   PART 3: BUTTONS, SECTION REVEALS, SKILLS, PROJECTS
+   ============================================================ */
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
+  text-decoration: none;
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #005fcc;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-accent);
+  border: 2px solid var(--color-accent);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+  background-color: var(--color-accent);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ---------- Ripple Effect (Optional JS Hook) ---------- */
+.btn::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 0.6s linear;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* ---------- Section Reveal Animations ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all var(--transition-medium);
+}
+
+.reveal.reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: all var(--transition-medium);
+}
+
+.reveal-left.reveal--visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: all var(--transition-medium);
+}
+
+.reveal-right.reveal--visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all var(--transition-medium);
+}
+
+.reveal-up.reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Skills Section ---------- */
+.skills {
+  padding: var(--space-lg) var(--space-md);
+  background-color: var(--color-light);
+}
+
+.skill {
+  margin-bottom: var(--space-md);
+}
+
+.skill h3 {
+  font-size: var(--font-size-md);
+  margin-bottom: var(--space-xs);
+}
+
+.skill-bar {
+  position: relative;
+  height: 10px;
+  background-color: var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  width: 0;
+  background-color: var(--color-accent);
+  border-radius: var(--radius-sm);
+  transition: width 1.2s ease-in-out;
+}
+
+.skill--animate .skill-bar-fill {
+  width: attr(data-percent %);
+}
+
+/* ---------- Circular Progress Placeholder ---------- */
+.skill-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 6px solid var(--color-border);
+  position: relative;
+}
+
+.skill-circle::after {
+  content: attr(data-percent) '%';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: var(--font-size-md);
+  font-weight: bold;
+}
+
+/* ---------- Projects Section ---------- */
+.projects {
+  padding: var(--space-lg) var(--space-md);
+  background-color: var(--color-bg);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+@media (min-width: 600px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.project-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  background-color: var(--color-light);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.project-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: var(--shadow-lg);
+}
+
+.project-card__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform var(--transition-medium);
+}
+
+.project-card:hover .project-card__img {
+  transform: scale(1.05) rotate(1deg);
+}
+
+.project-info {
+  padding: var(--space-md);
+}
+
+.project-info h3 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-xs);
+}
+
+.project-info p {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.project-links {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+/* ---------- Modal Styles ---------- */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  opacity: 0;
+  transition: opacity var(--transition-medium);
+}
+
+.modal--open {
+  display: flex;
+  opacity: 1;
+}
+
+.modal__content {
+  background-color: var(--color-light);
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  max-width: 600px;
+  width: 90%;
+  animation: modalIn var(--transition-medium) ease-out;
+}
+
+@keyframes modalIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ============================================================
+   PART 4: TIMELINE, TESTIMONIALS, CONTACT, FOOTER, UTILITIES
+   ============================================================ */
+
+/* ---------- Timeline Section ---------- */
+.timeline {
+  position: relative;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 100%;
+  background-color: var(--color-border);
+}
+
+.timeline__item {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: var(--space-lg) auto;
+  padding-left: var(--space-md);
+  padding-right: var(--space-md);
+}
+
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+}
+
+.timeline__item h3 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-xs);
+}
+
+.timeline__item p {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+}
+
+/* ---------- Testimonials Section ---------- */
+.testimonials {
+  padding: var(--space-lg) var(--space-md);
+  background-color: var(--color-light);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+@media (min-width: 900px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.testimonial {
+  background-color: var(--color-bg);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.testimonial:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.testimonial p {
+  font-style: italic;
+  margin-bottom: var(--space-sm);
+}
+
+.testimonial h4 {
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+}
+
+/* ---------- Contact Section ---------- */
+.contact {
+  padding: var(--space-lg) var(--space-md);
+  background-color: var(--color-bg);
+}
+
+form.contact-form {
+  display: grid;
+  gap: var(--space-md);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.input {
+  position: relative;
+}
+
+.input input,
+.input textarea {
+  width: 100%;
+  padding: var(--space-sm);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-light);
+  font-size: var(--font-size-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.input input:focus,
+.input textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(0, 119, 255, 0.2);
+  outline: none;
+}
+
+/* ---------- Floating Labels ---------- */
+.input label {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+  pointer-events: none;
+  transition: all var(--transition-fast);
+}
+
+.input input:focus + label,
+.input textarea:focus + label,
+.input input:not(:placeholder-shown) + label,
+.input textarea:not(:placeholder-shown) + label {
+  top: -0.5rem;
+  left: 0.5rem;
+  font-size: var(--font-size-sm);
+  background-color: var(--color-light);
+  padding: 0 0.25rem;
+}
+
+/* ---------- Validation States ---------- */
+.input input:invalid,
+.input textarea:invalid {
+  border-color: red;
+}
+
+.input input:invalid:focus,
+.input textarea:invalid:focus {
+  box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.2);
+}
+
+.input input:valid,
+.input textarea:valid {
+  border-color: green;
+}
+
+/* ---------- Success Message ---------- */
+.contact-success {
+  text-align: center;
+  font-size: var(--font-size-md);
+  color: green;
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background-color: var(--color-light);
+  padding: var(--space-md);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+}
+
+.footer p {
+  margin-bottom: var(--space-xs);
+}
+
+/* ---------- Social Icons ---------- */
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.social-links a {
+  font-size: 1.5rem;
+  color: var(--color-muted);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.social-links a:hover {
+  transform: scale(1.2);
+  color: var(--color-accent);
+}
+
+/* ---------- Back to Top Button ---------- */
+.back-to-top {
+  position: fixed;
+  bottom: var(--space-md);
+  right: var(--space-md);
+  background-color: var(--color-accent);
+  color: #fff;
+  padding: var(--space-sm);
+  border-radius: 50%;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  font-size: 1.25rem;
+  z-index: 1000;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all var(--transition-medium);
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Theme Toggle Button ---------- */
+.theme-toggle {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  background-color: var(--color-light);
+  border: 2px solid var(--color-border);
+  padding: var(--space-xs);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-bg);
+}
+
+/* ---------- Performance Optimizations ---------- */
+.hero__title,
+.hero__sub,
+.project-card,
+.testimonial,
+.skill-bar-fill {
+  will-change: transform, opacity;
+}
+
+/* ---------- Reduced Motion Respect ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .back-to-top,
+  .hero__title,
+  .hero__sub,
+  .project-card,
+  .testimonial {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ---------- Highlight Animation ---------- */
+.highlight {
+  position: relative;
+  background: linear-gradient(
+    120deg,
+    #0077ff 25%,
+    #ffffff 50%,
+    #0077ff 75%
+  );
+  background-size: 200% 100%;
+  background-position: 200% center;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shineContinuous 3s linear infinite;
+  white-space: nowrap;
+}
+
+@keyframes shineContinuous {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -50% center;
+  }
+}
+
+/* ---------- Download Button ---------- */
+.btn-download {
+  animation: blinkAnimation 1.5s infinite;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
+  background-color: transparent;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.btn-download:hover,
+.btn-download:focus {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+@keyframes blinkAnimation {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* ---------- Dark Mode Toggle Button ---------- */
+.dark-mode-toggle {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 3000;
+}
+
+.dark-mode-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode-toggle:active {
+  transform: scale(0.95);
+}
+
+/* ---------- Dark Mode Theme Styles ---------- */
+body.dark-mode {
+  background-color: #0b0c10;
+  color: #c5c6c7;
+  background-image: radial-gradient(white 1px, transparent 1px),
+                    radial-gradient(white 1px, transparent 1px);
+  background-size: 50px 50px, 100px 100px;
+  background-position: 0 0, 25px 25px;
+}
+
+body.dark-mode nav {
+  background-color: #1f2833;
+}
+
+body.dark-mode a {
+  color: #66fcf1;
+}
+
+body.dark-mode a:hover {
+  color: #ffffff;
+}
+
+body.dark-mode button {
+  background-color: #45a29e;
+  color: #0b0c10;
+  border: 2px solid #66fcf1;
+  transition: all 0.3s ease;
+}
+
+body.dark-mode button:hover {
+  background-color: #66fcf1;
+  color: #0b0c10;
+  box-shadow: 0 0 15px #66fcf1;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+  color: #ffffff;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+body.dark-mode .card {
+  background: #1e1e1e;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+/* ---------- Navbar Background Colors ---------- */
+nav {
+  background-color: #3498db;
+}
+
+body.dark-mode nav {
+  background-color: #1e1e1e;
+}
