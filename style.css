@@ -1067,3 +1067,29 @@ nav {
 body.dark-mode nav {
   background-color: #1e1e1e;
 }
+/* Responsive Fixes for Mobile */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    width: 100%;
+    padding: 0 10px;
+  }
+
+  h1, h2, h3 {
+    font-size: 1.2rem;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+}
+
